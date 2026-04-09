@@ -3,30 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BITSAT Practice - Om</title>
+    <title>BITSAT Practice - Om (April 9th Paper)</title>
     <style>
         body { font-family: sans-serif; margin: 20px; line-height: 1.6; background-color: #f4f7f6; }
         .container { max-width: 900px; margin: auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
         .question-card { border-bottom: 2px solid #eee; padding: 20px 0; }
-        .feedback-section { margin-top: 15px; padding: 10px; background: #f9f9f9; border-radius: 5px; font-size: 0.9em; display: none; }
+        .feedback-section { margin-top: 15px; padding: 15px; background: #e9ecef; border-radius: 5px; font-size: 0.95em; display: none; border-left: 4px solid #007bff; }
         .report-section { display: none; margin-top: 30px; }
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; margin-bottom: 20px; font-size: 0.9em; }
         th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
         th { background-color: #007bff; color: white; }
-        .btn { padding: 10px 20px; cursor: pointer; border-radius: 5px; font-size: 1em; border: none; margin: 5px; color: white; }
-        .btn-primary { background: #007bff; }
-        .btn-success { background: #28a745; }
-        .btn-info { background: #17a2b8; }
-        .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.8em; margin-bottom: 5px; }
-        .Easy { background: #d4edda; color: #155724; }
-        .Medium { background: #fff3cd; color: #856404; }
-        .Difficult { background: #f8d7da; color: #721c24; }
+        .btn { padding: 10px 20px; cursor: pointer; border-radius: 5px; font-size: 1em; border: none; margin: 5px; color: white; transition: background 0.2s; }
+        .btn-primary { background: #007bff; } .btn-primary:hover { background: #0056b3; }
+        .btn-success { background: #28a745; } .btn-success:hover { background: #218838; }
+        .btn-info { background: #17a2b8; } .btn-info:hover { background: #138496; }
+        .btn-secondary { background: #6c757d; font-size: 0.85em; padding: 6px 12px; } .btn-secondary:hover { background: #5a6268; }
+        select { padding: 8px; margin-top: 5px; width: 100%; max-width: 300px; border-radius: 4px; border: 1px solid #ccc; }
     </style>
 </head>
 <body>
 
 <div class="container" id="exam-ui">
-    <h1>BITSAT Practice Paper</h1>
+    <h1>BITSAT Practice Paper (April 9th Distribution)</h1>
+    <p>Sample paper covering representative topics from your updated distribution.</p>
     <div id="questions-container"></div>
     <div style="text-align: center; margin-top: 30px;">
         <button class="btn btn-primary" onclick="submitExam()">Submit and Generate Report</button>
@@ -50,11 +49,17 @@
 </div>
 
 <script>
-// Sample questions with TopicSL from your source
 const questions = [
-    {"topicSL": 104, "subject": "Physics", "topic": "Electrostatics", "question": "Electric potential at midpoint of dipole...", "options": ["A", "B", "Zero", "D"], "answer": 2, "difficulty": "Easy"},
-    {"topicSL": 215, "subject": "Chemistry", "topic": "Kinetics", "question": "Half-life of first order reaction...", "options": ["A", "B", "C", "D"], "answer": 2, "difficulty": "Medium"},
-    {"topicSL": 302, "subject": "Math", "topic": "Calculus", "question": "Limit of sin(x)/x...", "options": ["0", "1", "inf", "none"], "answer": 1, "difficulty": "Easy"}
+    {"topicSL": "P1", "subject": "Physics", "topic": "Communication Systems", "question": "A transmitting antenna at the top of a tower has a height of 20 m and the height of the receiving antenna is 45 m. What is the maximum distance between them for satisfactory communication in line of sight (LOS) mode? (Given radius of earth R = 6.4 × 10^6 m)", "options": ["30 km", "40 km", "50 km", "20 km"], "answer": 1},
+    {"topicSL": "C1", "subject": "Chem", "topic": "States of Matter", "question": "At what temperature will the RMS velocity of SO₂ be the same as that of O₂ at 303 K?", "options": ["404 K", "606 K", "303 K", "273 K"], "answer": 1},
+    {"topicSL": "M1", "subject": "Math", "topic": "Mathematical Reasoning", "question": "The contrapositive of the statement 'If you are born in India, then you are a citizen of India' is:", "options": ["If you are not a citizen of India, then you are not born in India.", "If you are a citizen of India, then you are born in India.", "If you are not born in India, then you are not a citizen of India.", "You are born in India and you are not a citizen of India."], "answer": 0},
+    {"topicSL": "EF1", "subject": "English", "topic": "Grammar (Sentence Correction)", "question": "Identify the grammatically correct sentence:", "options": ["Neither of the boys have returned.", "Neither of the boys has returned.", "Neither of the boy have returned.", "Neither of the boy has returned."], "answer": 1},
+    {"topicSL": "L1", "subject": "Logical Reasoning", "topic": "Analogy", "question": "Select the related word pair: Tuberculosis : Lungs :: Cataract : ?", "options": ["Ear", "Throat", "Eye", "Skin"], "answer": 2},
+    {"topicSL": "P3", "subject": "Physics", "topic": "Doppler Effect", "question": "An observer moves towards a stationary source of sound with a speed equal to one-fifth of the speed of sound. The percentage increase in the apparent frequency is:", "options": ["10%", "20%", "5%", "15%"], "answer": 1},
+    {"topicSL": "C6", "subject": "Chem", "topic": "Chemistry in Everyday Life", "question": "Which of the following is an artificial sweetener?", "options": ["Sucralose", "Penicillin", "Paracetamol", "Bithionol"], "answer": 0},
+    {"topicSL": "MF2", "subject": "Math", "topic": "Vectors/3D", "question": "The angle between the vectors a = i + j + k and b = i - j + k is:", "options": ["cos⁻¹(1/3)", "cos⁻¹(2/3)", "π/2", "π/3"], "answer": 0},
+    {"topicSL": "EF2", "subject": "English", "topic": "Vocabulary (Synonym/Antonym)", "question": "Find the synonym of 'MITIGATE':", "options": ["Aggravate", "Alleviate", "Instigate", "Confuse"], "answer": 1},
+    {"topicSL": "LF1", "subject": "Logical Reasoning", "topic": "Series Completion", "question": "Complete the series: 3, 8, 15, 24, ?", "options": ["32", "34", "35", "36"], "answer": 2}
 ];
 
 let questionDurations = Array(questions.length).fill(0);
@@ -66,30 +71,52 @@ function init() {
         const div = document.createElement('div');
         div.className = 'question-card';
         div.innerHTML = `
-            <span class="tag ${q.difficulty}">${q.difficulty}</span>
             <p><strong>TopicSL: ${q.topicSL} | ${q.subject} - ${q.topic}</strong></p>
             <p>${q.question}</p>
             <div class="options">
                 ${q.options.map((opt, i) => `
-                    <label style="display: block;"><input type="radio" name="q${idx}" value="${i}" onclick="markTime(${idx}, true)"> ${opt}</label>
+                    <label style="display: block; margin-bottom: 5px;">
+                        <input type="radio" name="q${idx}" value="${i}" onclick="handleAttempt(${idx}, true)"> ${opt}
+                    </label>
                 `).join('')}
-                <button style="margin-top:10px; font-size:0.8em;" onclick="markTime(${idx}, false)">Skip</button>
+                <button class="btn-secondary" style="margin-top:10px;" onclick="handleAttempt(${idx}, false)">Skip / Unattempt</button>
             </div>
             <div class="feedback-section" id="feedback-${idx}">
-                <select id="feeling-${idx}">
-                    <option value="4) 100% Correct">100% Correct</option>
-                    <option value="1) No Knowledge">No Knowledge</option>
-                    <option value="5) Guessed">Guessed</option>
-                </select>
+                <label><strong>Why? (Please select one)</strong></label>
+                <select id="feeling-${idx}"></select>
             </div>
         `;
         container.appendChild(div);
     });
 }
 
-function markTime(idx, attempted) {
-    document.getElementById(`feedback-${idx}`).style.display = 'block';
-    if (questionDurations[idx] === 0) questionDurations[idx] = Math.round((Date.now() - startTime) / 1000);
+function handleAttempt(idx, isAttempted) {
+    const feedbackBox = document.getElementById(`feedback-${idx}`);
+    const selectBox = document.getElementById(`feeling-${idx}`);
+    feedbackBox.style.display = 'block';
+
+    if (isAttempted) {
+        selectBox.innerHTML = `
+            <option value="100% Accurate">100% Accurate</option>
+            <option value="Guessed after elmination">Guessed after elmination</option>
+            <option value="Not Sure">Not Sure</option>
+        `;
+    } else {
+        // Clear radio buttons if Skip is clicked
+        const radios = document.getElementsByName(`q${idx}`);
+        for(let i=0; i<radios.length; i++) radios[i].checked = false;
+
+        selectBox.innerHTML = `
+            <option value="Don't Know. Need to Read NCERT">Don't Know. Need to Read NCERT</option>
+            <option value="Forgotton Formulae">Forgotton Formulae</option>
+            <option value="Too Complex to Try">Too Complex to Try</option>
+            <option value="Too Lengthy to Try">Too Lengthy to Try</option>
+        `;
+    }
+
+    if (questionDurations[idx] === 0) {
+        questionDurations[idx] = Math.round((Date.now() - startTime) / 1000);
+    }
 }
 
 function submitExam() {
@@ -99,9 +126,10 @@ function submitExam() {
     questions.forEach((q, idx) => {
         const selected = document.querySelector(`input[name="q${idx}"]:checked`);
         const result = selected ? (parseInt(selected.value) === q.answer ? "Correct" : "Incorrect") : "Skipped";
-        const feeling = document.getElementById(`feeling-${idx}`).value;
+        const feelingBox = document.getElementById(`feeling-${idx}`);
+        const feeling = feelingBox && feelingBox.value ? feelingBox.value : "No feedback";
         
-        results.push({ ...q, result, feeling, time: questionDurations[idx] });
+        results.push({ ...q, result, feeling, time: questionDurations[idx] || Math.round((Date.now() - startTime) / 1000) });
 
         if (!subjects[q.subject]) subjects[q.subject] = { correct: 0, total: 0 };
         subjects[q.subject].total++;
@@ -115,7 +143,6 @@ function displayReport(results, subjects) {
     document.getElementById('exam-ui').style.display = 'none';
     document.getElementById('report-ui').style.display = 'block';
 
-    // Subject Summary Table
     let subHtml = `<table><tr><th>Subject</th><th>Score</th><th>Accuracy</th></tr>`;
     for (let sub in subjects) {
         let acc = ((subjects[sub].correct / subjects[sub].total) * 100).toFixed(1);
@@ -123,32 +150,33 @@ function displayReport(results, subjects) {
     }
     document.getElementById('subject-summary-container').innerHTML = subHtml + `</table>`;
 
-    // Detailed Table
     let tableHtml = `<table><tr><th>TopicSL</th><th>Subject</th><th>Result</th><th>Feedback</th><th>Time</th></tr>`;
     results.forEach(r => {
-        tableHtml += `<tr><td>${r.topicSL}</td><td>${r.subject}</td><td>${r.result}</td><td>${r.feeling}</td><td>${r.time}s</td></tr>`;
+        const color = r.result === "Correct" ? "green" : (r.result === "Incorrect" ? "red" : "gray");
+        tableHtml += `<tr><td>${r.topicSL}</td><td>${r.subject}</td><td style="color:${color}; font-weight:bold;">${r.result}</td><td>${r.feeling}</td><td>${r.time}s</td></tr>`;
     });
     document.getElementById('report-table-container').innerHTML = tableHtml + `</table>`;
 }
 
 function downloadCSV() {
-    let csv = "TopicSL,Subject,Result,Feedback,Time\n";
-    questions.forEach((q, idx) => {
-        const res = document.querySelector(`input[name="q${idx}"]:checked`) ? "Attempted" : "Skipped";
-        csv += `${q.topicSL},${q.subject},${res},${document.getElementById(`feeling-${idx}`).value},${questionDurations[idx]}s\n`;
-    });
+    let csv = "TopicSL,Subject,Result,Feedback,Time (s)\n";
+    const rows = document.querySelectorAll("#report-table-container table tr");
+    for (let i = 1; i < rows.length; i++) {
+        const cols = rows[i].querySelectorAll("td");
+        csv += `${cols[0].innerText},${cols[1].innerText},${cols[2].innerText},"${cols[3].innerText}",${cols[4].innerText.replace('s','')}\n`;
+    }
     const blob = new Blob([csv], { type: 'text/csv' });
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.setAttribute('href', url);
-    a.setAttribute('download', 'BITSAT_Report.csv');
+    a.setAttribute('download', 'BITSAT_Om_Report.csv');
     a.click();
 }
 
 function copyReportLink() {
     const score = document.querySelector("#subject-summary-container").innerText.replace(/\n/g, " | ");
     const dummyUrl = window.location.href.split('?')[0] + "?report=" + encodeURIComponent(score);
-    navigator.clipboard.writeText(dummyUrl).then(() => alert("Report Summary Link copied to clipboard! Send this to your Dad via WhatsApp."));
+    navigator.clipboard.writeText(dummyUrl).then(() => alert("Report Summary Link copied to clipboard! Share this with your Dad on WhatsApp."));
 }
 
 init();
